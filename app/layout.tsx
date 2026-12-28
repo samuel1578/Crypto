@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from 'next'
 import Script from 'next/script'
+import MotionProvider from '@/components/site/motion-provider'
 import './car-tokens.css'
 import './car-site.css'
 
 export const metadata: Metadata = {
   title: 'Crypto Wallet Recovery Service | Crypto Recovery',
   description:
-    'Forgot your wallet password or missing seed words? We recover locked crypto wallets. 20% fee only if we succeed, nothing upfront. Since 2017.',
+    'Forgot your wallet password or missing seed words? We recover locked crypto wallets. No upfront fee; 20% only if we recover funds.',
   applicationName: 'Crypto Recovery',
   alternates: { canonical: 'https://cryptorecovery.com/' },
   openGraph: {
     title: 'Crypto Wallet Recovery Service | Crypto Recovery',
     description:
-      'Forgot your wallet password or missing seed words? We recover locked crypto wallets. 20% fee only if we succeed, nothing upfront. Since 2017.',
+      'Forgot your wallet password or missing seed words? We recover locked crypto wallets. No upfront fee; 20% only if we recover funds.',
     type: 'website',
     url: 'https://cryptorecovery.com/',
     siteName: 'Crypto Recovery',
@@ -57,7 +58,9 @@ export default function RootLayout({
           strategy="beforeInteractive"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   )
 }

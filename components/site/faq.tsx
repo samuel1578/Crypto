@@ -1,11 +1,12 @@
 'use client'
 
+import { motion } from 'framer-motion'
 import { useState } from 'react'
 
 const FAQS = [
   {
     q: 'What does Crypto Recovery do?',
-    a: "We recover access to self-custody crypto wallets: forgotten wallet passwords, and recovery phrases with missing or wrong words. We're a registered New Hampshire company run by a father and son, Chris and Charlie Brooks, and we've worked on more than 3,000 wallets since 2017. We don't trace or recover stolen crypto.",
+    a: "We recover access to self-custody crypto wallets: forgotten wallet passwords, and recovery phrases with missing or wrong words. We're a father-and-son team, Chris and Charlie Brooks, and we've worked on more than 3,000 wallets. We don't trace or recover stolen crypto.",
   },
   {
     q: 'Can you recover crypto that was stolen or lost to a scam?',
@@ -17,7 +18,7 @@ const FAQS = [
   },
   {
     q: 'Is it safe to send you my wallet file?',
-    a: "It's the right question, because this industry is full of impersonators. We're a registered New Hampshire company with public founders you can get on a Zoom call with. We work from your encrypted wallet file and your password guesses, and the cracking runs on offline, air-gapped machines, so your keys are never exposed online. Stealing from clients would end a business built on our own names.",
+    a: "It's the right question, because this industry is full of impersonators. Our founders are available to speak with you directly on a Zoom call. We work from your encrypted wallet file and your password guesses, and the cracking runs on offline, air-gapped machines, so your keys are never exposed online. Stealing from clients would end a business built on our own names.",
   },
   {
     q: 'Do you ever take custody of my funds?',
@@ -55,7 +56,7 @@ export default function Faq() {
           alignItems: 'start',
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+        <div data-motion-group="cascade" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
           <h2 style={{ font: 'var(--type-h1)', letterSpacing: 'var(--tracking-display)' }}>
             Fair questions
           </h2>
@@ -63,7 +64,7 @@ export default function Faq() {
             Can&apos;t find yours? <a href="#start" style={{ textDecoration: 'none', color: 'var(--text-link)' }}>Ask us directly</a>.
           </p>
         </div>
-        <div>
+        <div data-motion-group="cascade">
           {FAQS.map((faq, index) => {
             const isOpen = index === openIndex
             return (
@@ -71,6 +72,7 @@ export default function Faq() {
                 <button
                   type="button"
                   className="car-acc__head"
+                  data-motion-hover="lift"
                   aria-expanded={isOpen}
                   aria-controls={`faq-panel-${index}`}
                   id={`faq-trigger-${index}`}
@@ -81,15 +83,23 @@ export default function Faq() {
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
-                <div
+                <motion.div
                   className="car-acc__body"
                   id={`faq-panel-${index}`}
                   role="region"
                   aria-labelledby={`faq-trigger-${index}`}
-                  hidden={!isOpen}
+                  aria-hidden={!isOpen}
+                  initial={false}
+                  animate={
+                    isOpen
+                      ? { height: 'auto', opacity: 1, y: 0 }
+                      : { height: 0, opacity: 0, y: -6 }
+                  }
+                  transition={{ duration: 0.24, ease: 'easeOut' }}
+                  style={{ overflow: 'hidden' }}
                 >
                   {faq.a}
-                </div>
+                </motion.div>
               </div>
             )
           })}

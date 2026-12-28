@@ -2,6 +2,7 @@ export default function PricingHero() {
   return (
     <div
       className="car-rails car-page-section"
+      data-motion-group="cascade"
       style={{
         maxWidth: 'var(--container-max)',
         margin: '0 auto',

@@ -30,11 +30,11 @@ export default function AssessmentConfirmation({
   const email = submission.data.email.trim()
 
   return (
-    <div className="car-confirm">
+    <div className="car-confirm" data-motion-group="cascade">
       <span className="car-confirm__icon" aria-hidden="true">
         <CircleCheck size={22} />
       </span>
-      <div className="car-confirm__copy">
+      <div className="car-confirm__copy" data-motion-group="cascade">
         <h3 ref={headingRef} tabIndex={-1} className="car-wizard__title">
           {firstName ? `Thanks, ${firstName} — it's logged.` : 'Your assessment is logged.'}
         </h3>
@@ -53,8 +53,8 @@ export default function AssessmentConfirmation({
         Preview build: no intake inbox is connected yet, so nothing was emailed. This assessment is
         saved in this browser under your reference.
       </p>
-      <div className="car-wizard__actions car-confirm__actions">
-        <button type="button" className="car-btn car-btn--secondary car-btn--md" onClick={onReset}>
+      <div className="car-wizard__actions car-confirm__actions" data-motion-group="cascade">
+        <button type="button" className="car-btn car-btn--secondary car-btn--md" data-motion-hover="lift" onClick={onReset}>
           <RotateCcw size={15} aria-hidden="true" />
           Start a new assessment
         </button>

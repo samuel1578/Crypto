@@ -35,6 +35,16 @@ export default function HomePage() {
           >
             <ProcessScrolly />
             <ProcessStatic />
+            <aside className="car-process-disclosure" aria-label="Service details" data-motion-group="cascade">
+              <p>
+                Crypto Recovery provides wallet-recovery assistance, not legal services. We are not
+                a law firm and do not provide legal advice.
+              </p>
+              <p>
+                Recovery is not guaranteed. Your wallet stays yours, and our 20% fee is due only on
+                funds we recover.
+              </p>
+            </aside>
           </section>
           <Testimonials />
           <Assessment />

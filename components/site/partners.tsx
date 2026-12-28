@@ -1,7 +1,7 @@
 export default function Partners() {
   return (
     <section className="car-partners car-partners--e" aria-label="Wallet provider partnership">
-      <div className="car-partners__inner">
+      <div className="car-partners__inner" data-motion-group="cascade">
         <a
           className="car-partners__stat car-partners__stat--brand"
           href="https://www.blockchain.com/"
@@ -23,9 +23,9 @@ export default function Partners() {
           <span>of wallets recovered</span>
         </span>
         <span className="car-partners__rule" aria-hidden="true" />
-        <span className="car-partners__stat" data-car-tip="Nearly a decade of practice">
-          <b>2017</b>
-          <span>helping people since</span>
+        <span className="car-partners__stat" data-car-tip="Pay only if funds are recovered">
+          <b>No upfront</b>
+          <span>fee · pay only on success</span>
         </span>
       </div>
     </section>

@@ -32,8 +32,8 @@ const STEPS = [
   },
   {
     n: '04',
-    title: 'You get your funds',
-    body: 'We deduct our agreed fee from the recovered wallet, then return your credentials. You never pay us out of pocket.',
+    title: 'Your wallet stays yours',
+    body: 'Recovery is not guaranteed. If we recover access, the agreed 20% fee is taken only from recovered funds; if we recover nothing, you owe nothing.',
   },
 ]
 
@@ -151,6 +151,7 @@ export default function ProcessScrolly() {
       />
       <div
         data-proc-sticky
+        className="car-proc-sticky"
         ref={stickyRef}
         style={{
           position: 'sticky',
@@ -164,6 +165,7 @@ export default function ProcessScrolly() {
         }}
       >
         <div
+          className="car-proc-heading"
           style={{
             maxWidth: 'var(--container-max)',
             margin: '0 auto',
@@ -172,12 +174,13 @@ export default function ProcessScrolly() {
             width: '100%',
           }}
         >
-          <h2 style={{ font: 'var(--type-h1)', letterSpacing: 'var(--tracking-display)' }}>
+          <h2 data-motion="up" style={{ font: 'var(--type-h1)', letterSpacing: 'var(--tracking-display)' }}>
             How a recovery works
           </h2>
         </div>
         <div style={{ borderTop: '1px solid var(--border-default)' }} aria-hidden="true" />
         <div
+          className="car-proc-main"
           style={{
             flex: 1,
             minHeight: 0,
@@ -187,6 +190,7 @@ export default function ProcessScrolly() {
           }}
         >
           <div
+            className="car-proc-inner"
             style={{
               maxWidth: 'var(--container-max)',
               margin: '0 auto',
@@ -196,6 +200,7 @@ export default function ProcessScrolly() {
             }}
           >
             <div
+              className="car-proc-layout"
               style={{
                 display: 'grid',
                 gridTemplateColumns: '1.05fr 1fr',
@@ -204,6 +209,7 @@ export default function ProcessScrolly() {
               }}
             >
               <div
+                className="car-proc-visual"
                 aria-hidden="true"
                 style={{
                   position: 'relative',
@@ -252,6 +258,7 @@ export default function ProcessScrolly() {
                   />
                 ))}
                 <div
+                  className="car-proc-copy"
                   style={{
                     position: 'absolute',
                     left: 0,
@@ -284,7 +291,7 @@ export default function ProcessScrolly() {
                   paddingRight: 'var(--space-4)',
                 }}
               >
-                <div style={{ position: 'relative', minHeight: 220 }}>
+                <div className="car-proc-copy-stack" style={{ position: 'relative', minHeight: 220 }}>
                   {STEPS.map((step, i) => (
                     <div
                       key={step.n}
@@ -332,6 +339,7 @@ export default function ProcessScrolly() {
                 </div>
 
                 <div
+                  className="car-proc-progress"
                   style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}
                   aria-hidden="true"
                 >

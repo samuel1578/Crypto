@@ -29,10 +29,9 @@ export default function Founders() {
             A father-and-son team you can actually call
           </h2>
           <p style={{ font: 'var(--type-body-lg)', color: 'var(--text-secondary)' }}>
-            We&apos;re Chris and Charlie Brooks. We&apos;ve been helping people back into their
-            wallets since 2017 — patiently, transparently, and without ever asking for custody of a
-            single coin. And if you ever want a real person on the phone, it&apos;s one of us — not
-            a ticket queue.
+            We&apos;re Chris and Charlie Brooks. We help people regain access to their wallets —
+            patiently, transparently, and without ever asking for custody of a single coin. If you
+            want a real person on the phone, it&apos;s one of us — not a ticket queue.
           </p>
         </div>
 

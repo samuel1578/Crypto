@@ -33,7 +33,7 @@ export default function AssessmentPage() {
         <SiteNav overlay={false} />
         <main id="main">
           <section className="car-assessment-page" aria-labelledby="car-assessment-page-title">
-            <header className="car-assessment-page__intro">
+            <header className="car-assessment-page__intro" data-motion-group="cascade">
               <p className="car-assessment-page__eyebrow">Free · private · about two minutes</p>
               <h1 id="car-assessment-page-title">Tell us what happened.</h1>
               <p>

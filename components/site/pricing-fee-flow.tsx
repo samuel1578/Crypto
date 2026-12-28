@@ -3,6 +3,7 @@ export default function PricingFeeFlow() {
     <section style={{ borderTop: '1px solid var(--border-default)' }}>
       <div
         className="car-rails car-page-section"
+        data-motion-group="cascade"
         style={{
           maxWidth: 'var(--container-max)',
           margin: '0 auto',
@@ -20,9 +21,10 @@ export default function PricingFeeFlow() {
           where the money goes
         </span>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
+        <div data-motion-group="cascade" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-5)' }}>
           <svg
             className="car-fee-flow"
+            data-motion="pop"
             viewBox="0 0 1160 300"
             xmlns="http://www.w3.org/2000/svg"
             role="img"
@@ -163,9 +165,12 @@ export default function PricingFeeFlow() {
 
           <div
             className="car-fee-flow-stack"
+            data-motion-group="cascade"
+            data-motion-hover-children="lift"
             style={{ flexDirection: 'column', gap: 'var(--space-4)' }}
           >
             <div
+              data-motion="left"
               style={{
                 border: '1px solid var(--border-strong)',
                 borderRadius: 'var(--radius-card)',
@@ -190,6 +195,7 @@ export default function PricingFeeFlow() {
               </span>
             </div>
             <div
+              data-motion="up"
               style={{
                 background: 'var(--surface-brand-pressed)',
                 border: '1px solid var(--blue-500)',
@@ -216,6 +222,7 @@ export default function PricingFeeFlow() {
               </span>
             </div>
             <div
+              data-motion="right"
               style={{
                 background: 'var(--surface-accent-soft)',
                 border: '1px solid var(--orange-400)',
@@ -250,6 +257,7 @@ export default function PricingFeeFlow() {
 
           <div
             className="car-sub-grid-2"
+            data-motion-group="cascade"
             style={{
               display: 'grid',
               gridTemplateColumns: '1fr 1fr',

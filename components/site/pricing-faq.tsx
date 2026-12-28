@@ -1,5 +1,6 @@
 'use client'
 
+import { motion } from 'framer-motion'
 import { useState } from 'react'
 
 const PRICING_FAQS = [
@@ -40,6 +41,7 @@ export default function PricingFaq() {
     <section style={{ borderTop: '1px solid var(--border-default)' }}>
       <div
         className="car-rails car-sub-grid-2 car-page-section"
+        data-motion-group="cascade"
         style={{
           maxWidth: 'var(--container-max)',
           margin: '0 auto',
@@ -54,7 +56,7 @@ export default function PricingFaq() {
           alignItems: 'start',
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
+        <div data-motion-group="cascade" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
           <h2 style={{ font: 'var(--type-h1)', letterSpacing: 'var(--tracking-display)' }}>
             Pricing questions
           </h2>
@@ -66,7 +68,7 @@ export default function PricingFaq() {
             .
           </p>
         </div>
-        <div>
+        <div data-motion-group="cascade">
           {PRICING_FAQS.map((faq, index) => {
             const isOpen = index === openIndex
             return (
@@ -74,6 +76,7 @@ export default function PricingFaq() {
                 <button
                   type="button"
                   className="car-acc__head"
+                  data-motion-hover="lift"
                   aria-expanded={isOpen}
                   aria-controls={`pricing-faq-panel-${index}`}
                   id={`pricing-faq-trigger-${index}`}
@@ -84,15 +87,23 @@ export default function PricingFaq() {
                     {isOpen ? '−' : '+'}
                   </span>
                 </button>
-                <div
+                <motion.div
                   className="car-acc__body"
                   id={`pricing-faq-panel-${index}`}
                   role="region"
                   aria-labelledby={`pricing-faq-trigger-${index}`}
-                  hidden={!isOpen}
+                  aria-hidden={!isOpen}
+                  initial={false}
+                  animate={
+                    isOpen
+                      ? { height: 'auto', opacity: 1, y: 0 }
+                      : { height: 0, opacity: 0, y: -6 }
+                  }
+                  transition={{ duration: 0.24, ease: 'easeOut' }}
+                  style={{ overflow: 'hidden' }}
                 >
                   {faq.a}
-                </div>
+                </motion.div>
               </div>
             )
           })}

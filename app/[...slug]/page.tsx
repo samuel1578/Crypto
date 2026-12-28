@@ -22,7 +22,7 @@ export default function UnderConstructionPage() {
         <main id="main">
           <section className="car-under-construction" aria-labelledby="under-construction-title">
             <div className="car-under-construction__inner">
-              <div className="car-under-construction__card">
+              <div className="car-under-construction__card" data-motion-group="cascade">
                 <BrandLogo height={42} className="car-under-construction__logo" />
                 <p className="car-under-construction__eyebrow">Coming soon</p>
                 <h1 id="under-construction-title">This page is currently under construction.</h1>
@@ -30,7 +30,7 @@ export default function UnderConstructionPage() {
                   We&apos;re working on this part of the site. In the meantime, you can start a free
                   wallet recovery assessment or return to the homepage.
                 </p>
-                <div className="car-under-construction__actions">
+                <div className="car-under-construction__actions" data-motion-group="cascade" data-motion-hover-children="lift">
                   <a href="/assessment" className="car-btn car-btn--primary car-btn--lg">
                     Start a free assessment
                   </a>

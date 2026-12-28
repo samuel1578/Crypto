@@ -42,6 +42,7 @@ export default function PricingPage() {
           <section style={{ borderTop: '1px solid var(--border-default)' }}>
             <div
               className="car-rails car-page-section"
+              data-motion-group="cascade"
               style={{
                 maxWidth: 'var(--container-max)',
                 margin: '0 auto',
@@ -69,6 +70,7 @@ export default function PricingPage() {
               <a
                 href="/assessment"
                 className="car-btn car-btn--primary car-btn--lg"
+                data-motion-hover="lift"
                 style={{ textDecoration: 'none' }}
               >
                 <span>{'Start a free assessment\u00a0\u00a0→'}</span>

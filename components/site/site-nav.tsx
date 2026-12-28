@@ -1,7 +1,7 @@
 'use client'
 
-import { Fragment, useCallback, useEffect, useRef, useState } from 'react'
-import { Moon, Sun } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowRight, ChevronDown, Moon, Sun } from 'lucide-react'
 import { BrandLogo } from './brand-logo'
 
 type Theme = 'light' | 'dark'
@@ -114,9 +114,11 @@ export default function SiteNav({ overlay = true }: { overlay?: boolean }) {
     const bar = barRef.current
     if (!menuOpen) {
       root.style.removeProperty('--car-nav-drawer-top')
+      root.removeAttribute('data-nav-menu-open')
       document.body.style.overflow = ''
       return
     }
+    root.setAttribute('data-nav-menu-open', 'true')
     const syncDrawerTop = () => {
       if (bar) root.style.setProperty('--car-nav-drawer-top', `${bar.getBoundingClientRect().bottom}px`)
     }
@@ -126,6 +128,7 @@ export default function SiteNav({ overlay = true }: { overlay?: boolean }) {
     return () => {
       window.removeEventListener('resize', syncDrawerTop)
       root.style.removeProperty('--car-nav-drawer-top')
+      root.removeAttribute('data-nav-menu-open')
       document.body.style.overflow = ''
     }
   }, [menuOpen])
@@ -214,11 +217,16 @@ export default function SiteNav({ overlay = true }: { overlay?: boolean }) {
             gap: 'var(--space-3)',
           }}
         >
-          <a href="/" style={{ textDecoration: 'none', flexShrink: 0 }}>
+          <a href="/" data-motion="left" style={{ textDecoration: 'none', flexShrink: 0 }}>
             <BrandLogo height={30} className="car-site-nav-logo" />
           </a>
 
-          <nav className="car-site-nav-links" aria-label="Primary">
+          <nav
+            className="car-site-nav-links"
+            aria-label="Primary"
+            data-motion-group="cascade"
+            data-motion-hover-children="lift"
+          >
             {PRIMARY_LINKS.map((link) => (
               <a key={link.href} href={link.href} style={{ textDecoration: 'none', font: 'var(--type-label)' }}>
                 {link.label}
@@ -261,6 +269,7 @@ export default function SiteNav({ overlay = true }: { overlay?: boolean }) {
           <button
             type="button"
             className="car-theme-toggle"
+            data-motion="pop"
             aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
             aria-pressed={theme === 'dark'}
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -272,13 +281,16 @@ export default function SiteNav({ overlay = true }: { overlay?: boolean }) {
           <button
             type="button"
             className="car-site-nav-menu-btn"
+            data-motion="pop"
             aria-expanded={menuOpen}
             aria-controls="car-site-nav-drawer"
             aria-label={menuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => (menuOpen ? closeDrawer() : setMenuOpen(true))}
           >
-            <span aria-hidden="true" style={{ fontSize: 22, lineHeight: 1 }}>
-              {menuOpen ? '×' : '≡'}
+            <span className="car-site-nav-menu-icon" aria-hidden="true">
+              <span />
+              <span />
+              <span />
             </span>
           </button>
         </div>
@@ -289,43 +301,63 @@ export default function SiteNav({ overlay = true }: { overlay?: boolean }) {
           aria-label="Mobile"
           aria-hidden={!menuOpen}
         >
-          {DRAWER_TOP_LINKS.map((link) => (
-            <a key={link.href} href={link.href} style={{ textDecoration: 'none' }}>
-              {link.label}
-            </a>
-          ))}
-          {DROPS.map((drop) => (
-            <Fragment key={drop.key}>
-              <button
-                type="button"
-                className="car-site-nav-drawer-group-btn"
-                aria-expanded={openGroups[drop.key]}
-                onClick={() =>
-                  setOpenGroups((groups) => ({ ...groups, [drop.key]: !groups[drop.key] }))
-                }
-              >
-                {drop.label}
-                <span aria-hidden="true" data-glyph>
-                  {openGroups[drop.key] ? '−' : '+'}
-                </span>
-              </button>
-              {drop.items.map((item) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className="car-site-nav-drawer-sub"
-                  hidden={!openGroups[drop.key]}
-                >
-                  {item.label}
+          <div className="car-site-nav-drawer__scroll">
+            <p className="car-site-nav-drawer__eyebrow">Explore</p>
+            <div
+              className="car-site-nav-drawer__links"
+              data-motion-group="cascade"
+              data-motion-hover-children="lift"
+            >
+              {DRAWER_TOP_LINKS.map((link, index) => (
+                <a key={link.href} href={link.href}>
+                  <span className="car-site-nav-drawer__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span>{link.label}</span>
+                  <ArrowRight size={17} aria-hidden="true" />
                 </a>
               ))}
-            </Fragment>
-          ))}
-          <a href="/assessment" className="car-site-nav-cta--mobile" style={{ textDecoration: 'none' }}>
-            <span className="car-btn car-btn--primary car-btn--lg">
-              <span>Start a recovery&nbsp;&nbsp;→</span>
-            </span>
-          </a>
+            </div>
+            <section className="car-site-nav-drawer__library" aria-label="Recovery guides">
+              <p className="car-site-nav-drawer__eyebrow">Recovery guides</p>
+              {DROPS.map((drop) => (
+                <div className="car-site-nav-drawer__group" key={drop.key}>
+                  <button
+                    type="button"
+                    className="car-site-nav-drawer-group-btn"
+                    aria-expanded={openGroups[drop.key]}
+                    aria-controls={`car-site-nav-${drop.key}-links`}
+                    onClick={() =>
+                      setOpenGroups((groups) => ({ ...groups, [drop.key]: !groups[drop.key] }))
+                    }
+                  >
+                    <span>{drop.label}</span>
+                    <ChevronDown size={18} aria-hidden="true" data-glyph />
+                  </button>
+                  <div
+                    id={`car-site-nav-${drop.key}-links`}
+                    className="car-site-nav-drawer__sub-links"
+                    hidden={!openGroups[drop.key]}
+                  >
+                    {drop.items.map((item) => (
+                      <a key={item.href} href={item.href}>
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </section>
+          </div>
+          <div className="car-site-nav-drawer__footer">
+            <a href="/assessment" className="car-site-nav-cta--mobile">
+              <span className="car-site-nav-cta__label">Start a recovery</span>
+              <span className="car-site-nav-cta__icon">
+                <ArrowRight size={19} aria-hidden="true" />
+              </span>
+            </a>
+            <p>No upfront fee · 20% only on a successful recovery</p>
+          </div>
         </nav>
       </header>
     </>

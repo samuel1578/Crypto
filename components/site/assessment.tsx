@@ -8,7 +8,7 @@ export default function Assessment() {
       aria-labelledby="car-assessment-cta-heading"
     >
       <div className="car-assessment-cta__inner">
-        <div className="car-assessment-cta__copy">
+        <div className="car-assessment-cta__copy" data-motion-group="cascade">
           <p className="car-assessment-cta__eyebrow">Free wallet recovery assessment</p>
           <h2 id="car-assessment-cta-heading">Find your next step toward getting back in.</h2>
           <p>
@@ -20,8 +20,8 @@ export default function Assessment() {
             <span>Never enter a full recovery phrase, private key, or password.</span>
           </p>
         </div>
-        <div className="car-assessment-cta__action">
-          <a href="/assessment" className="car-btn car-btn--primary car-btn--lg">
+        <div className="car-assessment-cta__action" data-motion-group="cascade">
+          <a href="/assessment" className="car-btn car-btn--primary car-btn--lg" data-motion-hover="lift">
             Start a free assessment
             <ArrowRight size={17} aria-hidden="true" />
           </a>

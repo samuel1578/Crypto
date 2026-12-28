@@ -257,10 +257,18 @@ export default function AssessmentWizard() {
   const stepProps = { data, errors, update }
 
   return (
-    <div className="car-assessment-module" data-step={showConfirmation ? 'complete' : currentStep.id}>
-      <aside className="car-assessment-brand-panel" aria-label="Assessment step">
+    <div
+      className="car-assessment-module"
+      data-step={showConfirmation ? 'complete' : currentStep.id}
+      data-motion-group="cascade"
+    >
+      <aside
+        className="car-assessment-brand-panel"
+        aria-label="Assessment step"
+        data-motion-group="cascade"
+      >
         <BrandLogo height={40} className="car-assessment-brand-panel__logo" />
-        <div className="car-assessment-brand-panel__scene">
+        <div className="car-assessment-brand-panel__scene" data-motion-group="cascade">
           <span className="car-assessment-brand-panel__icon" aria-hidden="true">
             <StepIcon size={28} strokeWidth={1.7} />
           </span>
@@ -274,8 +282,14 @@ export default function AssessmentWizard() {
         </p>
       </aside>
 
-      <form ref={formRef} className="car-card car-wizard" onSubmit={handleSubmit} noValidate>
-        <div className="car-wizard__head">
+      <form
+        ref={formRef}
+        className="car-card car-wizard"
+        onSubmit={handleSubmit}
+        noValidate
+        data-motion-group="cascade"
+      >
+        <div className="car-wizard__head" data-motion-group="cascade">
           <div className="car-wizard__head-row">
             <span className="car-wizard__eyebrow">
               {showConfirmation ? 'Your assessment' : `Step ${step + 1} of ${STEPS.length}`}
@@ -351,14 +365,14 @@ export default function AssessmentWizard() {
           <AssessmentConfirmation submission={submission} onReset={resetAssessment} />
         ) : (
           <>
-            <div className="car-wizard__body">
+            <div className="car-wizard__body" data-motion-group="cascade">
               {step === 0 ? <AssessmentStepWallet {...stepProps} /> : null}
               {step === 1 ? <AssessmentStepMemory {...stepProps} /> : null}
               {step === 2 ? <AssessmentStepContact {...stepProps} /> : null}
               {step === 3 ? <AssessmentStepReview data={data} onEdit={goToStep} /> : null}
             </div>
 
-            <div className="car-wizard__foot">
+            <div className="car-wizard__foot" data-motion-group="cascade">
               <span className="car-wizard__foot-note">
                 {step === 0 ? 'Four short steps — about two minutes.' : 'No recovery, no fee.'}
               </span>

@@ -45,6 +45,7 @@ export default function Testimonials() {
       >
         <div
           className="car-section-head"
+          data-motion-group="cascade"
           style={{
             display: 'flex',
             alignItems: 'end',
@@ -70,6 +71,7 @@ export default function Testimonials() {
           <a
             href="/testimonials"
             className="car-btn car-btn--secondary car-btn--md"
+            data-motion-hover="lift"
             style={{ textDecoration: 'none' }}
           >
             <span>Read more testimonials</span>
@@ -78,6 +80,8 @@ export default function Testimonials() {
 
         <div
           className="car-home-grid-3"
+          data-motion-group="cascade"
+          data-motion-hover-children="lift"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
@@ -88,6 +92,7 @@ export default function Testimonials() {
           {REVIEWS.map((review) => (
             <article key={review.name} className="car-card" style={{ padding: 'var(--space-5)' }}>
               <div
+                data-motion-group="cascade"
                 style={{
                   display: 'flex',
                   flexDirection: 'column',

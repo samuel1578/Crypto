@@ -8,6 +8,7 @@ export default function NewsletterForm() {
   return (
     <form
       className="car-newsletter__form"
+      data-motion-group="cascade"
       onSubmit={(event) => {
         event.preventDefault()
         setSubscribed(true)
@@ -45,7 +46,7 @@ export default function NewsletterForm() {
               required
               aria-describedby="newsletter-footer-fineprint"
             />
-            <button type="submit" className="car-btn car-btn--primary car-btn--md">
+            <button type="submit" className="car-btn car-btn--primary car-btn--md" data-motion-hover="lift">
               <span>Subscribe&nbsp;&nbsp;→</span>
             </button>
           </div>

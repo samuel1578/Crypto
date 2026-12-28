@@ -19,7 +19,7 @@ const MISSING_SLOTS = [3, 8]
 
 function PasswordPanel() {
   return (
-    <div aria-hidden="true" style={PANEL_STYLE}>
+    <div aria-hidden="true" data-motion="pop" style={PANEL_STYLE}>
       <span className="car-service-key-icon">
         <KeyRound size={36} strokeWidth={1.7} />
       </span>
@@ -30,7 +30,7 @@ function PasswordPanel() {
 
 function SeedPanel() {
   return (
-    <div aria-hidden="true" style={PANEL_STYLE}>
+    <div aria-hidden="true" data-motion="pop" style={PANEL_STYLE}>
       <div className="car-service-seed-grid">
         {SEED_SLOTS.map((slot) => {
           const isMissing = MISSING_SLOTS.includes(slot)
@@ -48,7 +48,7 @@ function SeedPanel() {
 
 function InheritedPanel() {
   return (
-    <div aria-hidden="true" style={{ ...PANEL_STYLE, flexDirection: 'row', gap: 18 }}>
+    <div aria-hidden="true" data-motion="pop" style={{ ...PANEL_STYLE, flexDirection: 'row', gap: 18 }}>
       <span className="car-service-inherited-icon">
         <UsersRound size={36} strokeWidth={1.7} />
       </span>
@@ -94,6 +94,7 @@ export default function Services() {
         }}
       >
         <div
+          data-motion-group="cascade"
           style={{
             display: 'flex',
             flexDirection: 'column',
@@ -111,13 +112,16 @@ export default function Services() {
 
         <div
           className="car-home-grid-3"
+          data-motion-group="cascade"
+          data-motion-hover-children="lift"
           style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 'var(--space-5)' }}
         >
           {SERVICES.map(({ title, body, tags, Panel }) => (
             <div key={title} className="car-card car-card--hover" style={{ padding: 0 }}>
-              <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+              <div data-motion-group="cascade" style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
                 <Panel />
                 <div
+                  data-motion-group="cascade"
                   style={{
                     display: 'flex',
                     flexDirection: 'column',

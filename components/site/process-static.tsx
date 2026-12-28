@@ -31,8 +31,8 @@ const STEPS = [
   },
   {
     n: '04',
-    title: 'You get your funds',
-    body: 'We deduct our agreed fee from the recovered wallet, then return your credentials. You never pay us out of pocket.',
+    title: 'Your wallet stays yours',
+    body: 'Recovery is not guaranteed. If we recover access, the agreed 20% fee is taken only from recovered funds; if we recover nothing, you owe nothing.',
     src: '/static/cms/imagery/objects/card1.png',
     width: 160,
     rotate: -8,

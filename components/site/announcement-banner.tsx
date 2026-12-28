@@ -12,6 +12,7 @@ export default function AnnouncementBanner() {
       }}
     >
       <div
+        data-motion-group="cascade"
         style={{
           maxWidth: 'var(--container-max)',
           margin: '0 auto',

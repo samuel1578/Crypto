@@ -107,9 +107,9 @@ export default function Hero() {
         <div className="car-hero-story-wash" aria-hidden="true" />
 
         <div className="car-hero-story-inner">
-          <div className="car-hero-story-heading">
+          <div className="car-hero-story-heading" data-motion-group="cascade">
             <span className="car-hero-story-kicker">
-              A way back into your wallet <span aria-hidden="true">·</span> Since 2017
+              A way back into your wallet <span aria-hidden="true">·</span> Self-custody recovery
             </span>
             <span className="car-hero-story-counter" aria-hidden="true">
               <span ref={numberRef}>01</span> / 03
@@ -154,7 +154,7 @@ export default function Hero() {
                 ))}
               </div>
 
-              <div className="car-home-hero-actions">
+              <div className="car-home-hero-actions" data-motion-group="cascade" data-motion-hover-children="lift">
                 <a href="/assessment" className="car-btn car-btn--primary car-btn--lg">
                   <span>Start a recovery&nbsp;&nbsp;→</span>
                 </a>
@@ -162,14 +162,14 @@ export default function Hero() {
                   <span>See how it works</span>
                 </a>
               </div>
-              <p className="car-hero-story-promise">
+              <p className="car-hero-story-promise" data-motion="up">
                 Non-custodial <span aria-hidden="true">·</span> Your keys stay yours <span aria-hidden="true">·</span>{' '}
                 Nothing recovered, nothing owed
               </p>
             </div>
           </div>
 
-          <div className="car-hero-story-progress" aria-hidden="true">
+          <div className="car-hero-story-progress" aria-hidden="true" data-motion-group="cascade">
             <div className="car-hero-story-progress-track">
               <div ref={progressRef} className="car-hero-story-progress-fill" />
             </div>

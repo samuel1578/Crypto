@@ -54,6 +54,7 @@ export default function SiteFooter() {
           className="car-newsletter car-newsletter--footer"
           id="newsletter-footer"
           aria-labelledby="newsletter-footer-title"
+          data-motion-group="cascade"
         >
           <div className="car-newsletter__copy">
             <h2 className="car-newsletter__title" id="newsletter-footer-title">
@@ -69,6 +70,7 @@ export default function SiteFooter() {
 
       <div
         className="car-home-footer-grid"
+        data-motion-group="cascade"
         style={{
           maxWidth: 'var(--container-max)',
           margin: '0 auto',
@@ -81,11 +83,17 @@ export default function SiteFooter() {
       >
         <div
           className="car-home-footer-brand"
+          data-motion-group="cascade"
           style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}
         >
           <BrandLogo height={30} />
           <p style={{ font: 'var(--type-body-sm)', color: 'var(--text-muted)', maxWidth: '32ch' }}>
             Non-custodial wallet recovery. Your keys stay yours — we just help you find them again.
+          </p>
+          <p className="car-site-footer__disclosure">
+            Crypto Recovery provides wallet-recovery assistance, not legal services. We are not a
+            law firm and do not provide legal advice. Recovery is not guaranteed; our 20% fee applies
+            only to funds recovered.
           </p>
           <div
             className="car-footer-social"
@@ -116,6 +124,7 @@ export default function SiteFooter() {
         {FOOTER_COLUMNS.map((column) => (
           <div
             key={column.label}
+            data-motion-group="cascade"
             style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
           >
             <span style={{ font: 'var(--type-label)' }}>{column.label}</span>
@@ -140,6 +149,7 @@ export default function SiteFooter() {
 
       <div
         className="car-home-footer-meta"
+        data-motion-group="cascade"
         style={{
           maxWidth: 'var(--container-max)',
           margin: 'var(--space-7) auto 0',
@@ -151,7 +161,7 @@ export default function SiteFooter() {
         }}
       >
         <span style={{ font: 'var(--type-fine)', color: 'var(--text-muted)' }}>
-          © 2026 Crypto Recovery
+          © 2026 Crypto Recovery. All rights reserved.
         </span>
         <span style={{ font: 'var(--type-fine)', color: 'var(--text-muted)' }}>
           We will never DM you first · we never ask you to send funds

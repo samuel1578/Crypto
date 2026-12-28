@@ -33,6 +33,8 @@ export default function PricingPrinciples() {
       >
         <div
           className="car-sub-grid-3"
+          data-motion-group="cascade"
+          data-motion-hover-children="lift"
           style={{
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
@@ -42,6 +44,7 @@ export default function PricingPrinciples() {
           {PRINCIPLES.map((principle) => (
             <div
               key={principle.index}
+              data-motion-group="cascade"
               style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}
             >
               <span style={{ font: 'var(--type-mono)', color: 'var(--text-muted)' }}>
