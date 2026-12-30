@@ -6,7 +6,7 @@ export default function AnnouncementBanner() {
       role="note"
       className="car-home-banner"
       style={{
-        background: 'var(--surface-page)',
+        background: 'var(--surface-sunken)',
         borderBottom: '1px solid var(--border-default)',
         padding: 'var(--space-2) 0',
       }}

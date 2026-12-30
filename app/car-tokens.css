@@ -36,41 +36,41 @@
 
 /* ===== colors ===== */
 :root {
-  /* base — brand blue */
-  --blue-50:  #EBF3FF;
-  --blue-100: #D8E9FF;
-  --blue-200: #ADD0FE;
-  --blue-300: #71ACFC;
-  --blue-400: #338BFB;
-  --blue-500: #026FFA; /* brand */
-  --blue-600: #0260D8;
-  --blue-700: #024EB0;
-  --blue-800: #063D85;
-  --blue-900: #0A2C5C;
+  /* base — muted navy */
+  --blue-50:  #F1F4F3;
+  --blue-100: #E2E9E8;
+  --blue-200: #CAD7D5;
+  --blue-300: #A8BCBD;
+  --blue-400: #6E8C92;
+  --blue-500: #173847; /* brand */
+  --blue-600: #14323E;
+  --blue-700: #102A34;
+  --blue-800: #0C2129;
+  --blue-900: #07171D;
 
-  /* base — brand orange */
-  --orange-50:  #FEF4E8;
-  --orange-100: #FDE6CB;
-  --orange-200: #FACC97;
-  --orange-300: #FDB05C;
-  --orange-400: #FD9629; /* brand */
-  --orange-500: #E47A10;
-  --orange-600: #B55C0C;
-  --orange-700: #8C4709;
+  /* base — muted gold */
+  --orange-50:  #FAF6ED;
+  --orange-100: #F3E9D1;
+  --orange-200: #E7D8B3;
+  --orange-300: #D6BE86;
+  --orange-400: #C6A86B; /* brand accent */
+  --orange-500: #B19053;
+  --orange-600: #75572A;
+  --orange-700: #58411F;
 
-  /* base — ink & cool neutrals */
-  --ink:      #0E1626;
-  --gray-25:  #FCFDFE;
-  --gray-50:  #F6F8FB;
-  --gray-100: #EEF1F6;
-  --gray-200: #E2E7EF;
-  --gray-300: #C9D2DF;
-  --gray-400: #97A3B7;
-  --gray-500: #66738B;
-  --gray-600: #49556C;
-  --gray-700: #333E52;
-  --gray-800: #1F2839;
-  --white:    #FFFFFF;
+  /* base — ink & warm neutrals */
+  --ink:      #142B38;
+  --gray-25:  #FDFCF9;
+  --gray-50:  #F8F6F1;
+  --gray-100: #F0EDE6;
+  --gray-200: #E5DED1;
+  --gray-300: #D4C9B8;
+  --gray-400: #A49782;
+  --gray-500: #706758;
+  --gray-600: #554E44;
+  --gray-700: #3E3931;
+  --gray-800: #28251F;
+  --white:    #FFFEFC;
 
   /* base — semantic hues (used sparingly; never as pills) */
   --green-50:  #EAF7EF;
@@ -84,7 +84,7 @@
   --text-muted:     var(--gray-500);
   --text-inverse:   var(--white);
   --text-link:      var(--blue-500);
-  --text-accent:    var(--orange-500);
+  --text-accent:    var(--orange-600);
 
   /* semantic — surfaces */
   --surface-page:   var(--white);
@@ -128,10 +128,10 @@
   --space-10: 128px;
 
   /* radii — soft rectangles; pill reserved for icon buttons + avatars */
-  --radius-sm:   6px;
-  --radius-md:   10px;
-  --radius-card: 16px;
-  --radius-lg:   24px;
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-card: 12px;
+  --radius-lg:   20px;
   --radius-pill: 999px;
 
   /* shadows — quiet; borders do most of the work */
@@ -146,7 +146,7 @@
   --ledge-neutral: 0 4px 0 var(--gray-200);
 
   /* focus ring */
-  --ring-focus: 0 0 0 3px var(--blue-100);
+  --ring-focus: 0 0 0 3px var(--blue-500);
 
   /* layout */
   --container-max: 1200px;
@@ -271,7 +271,7 @@ code, kbd, samp { font: var(--type-mono); }
   border-right: 1px solid var(--rails-color, var(--border-default));
 }
 
-/* Theme roles: primitive brand colors remain unchanged in both schemes. */
+/* Theme roles */
 :root {
   color-scheme: light;
   --text-success: var(--green-600);
@@ -279,10 +279,10 @@ code, kbd, samp { font: var(--type-mono); }
   --text-warning: var(--orange-600);
   --text-brand: var(--blue-700);
   --chart-strong: var(--ink);
-  --surface-inverse: #1F2839;
+  --surface-inverse: #1C2C34;
   --hero-sky-tint: transparent;
-  --text-inverse-muted: #C9D2DF;
-  --border-inverse: #49556C;
+  --text-inverse-muted: #D4CDBE;
+  --border-inverse: #554E44;
   --surface-brand-pressed: var(--blue-100);
   --border-brand-soft: var(--blue-100);
   --border-accent-soft: var(--orange-200);
@@ -290,47 +290,58 @@ code, kbd, samp { font: var(--type-mono); }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --gray-25: #202226;
-  --gray-50: #232529;
-  --gray-100: #2B2E33;
-  --gray-200: #383C42;
-  --gray-300: #4B5058;
-  --gray-400: #858B94;
-  --gray-500: #A0A4AB;
-  --gray-600: #B5B8BE;
-  --gray-700: #C6C8CD;
-  --gray-800: #D5D7DB;
-  --text-primary: #D5D7DB;
-  --text-secondary: #B5B8BE;
-  --text-muted: #A0A4AB;
-  --text-link: #8AAFE0;
-  --text-accent: #DDB080;
-  --text-brand: #AAC1E0;
-  --text-warning: #DDB080;
-  --text-success: #8AC5A0;
-  --text-danger: #DFA49E;
-  --surface-page: #1C1E21;
-  --surface-sunken: #232529;
-  --surface-card: #25282D;
-  --surface-ink: #181A1D;
-  --surface-brand-soft: #293442;
-  --surface-accent-soft: #373029;
-  --border-default: #383C42;
-  --border-strong: #626872;
-  --border-ink: #858B94;
-  --border-focus: #8AAFE0;
-  --dot-color: #4B5058;
-  --dot-color-brand: #465B75;
+  --blue-50: #2A383C;
+  --blue-100: #34464A;
+  --blue-200: #4C6267;
+  --blue-300: #708A8E;
+  --blue-400: #8FA6A9;
+  --blue-500: #59777F;
+  --blue-600: #719098;
+  --blue-700: #9EB4B6;
+  --blue-800: #C1D0D0;
+  --blue-900: #DFE6E3;
+  --gray-25: #21282A;
+  --gray-50: #252D2F;
+  --gray-100: #2D3639;
+  --gray-200: #394448;
+  --gray-300: #526065;
+  --gray-400: #7D898A;
+  --gray-500: #9AA5A3;
+  --gray-600: #B4BDB9;
+  --gray-700: #CCD3CE;
+  --gray-800: #E3E6E0;
+  --text-primary: #F1EEE7;
+  --text-secondary: #C8C5BC;
+  --text-muted: #A9AAA2;
+  --text-link: #D7C48F;
+  --text-accent: #DEC993;
+  --text-brand: #C1D0D0;
+  --text-warning: #DEC993;
+  --text-success: #91C4A0;
+  --text-danger: #E0A69D;
+  --surface-page: #1D2325;
+  --surface-sunken: #232A2C;
+  --surface-card: #282F31;
+  --surface-ink: #121A1E;
+  --surface-brand-soft: #2A383C;
+  --surface-accent-soft: #3A3327;
+  --border-default: #394448;
+  --border-strong: #59666A;
+  --border-ink: #7D898A;
+  --border-focus: #D6BE86;
+  --dot-color: #526065;
+  --dot-color-brand: #445961;
   --green-50: #26332C;
   --green-200: #466351;
   --red-50: #392D2D;
   --red-200: #77524C;
-  --chart-strong: #B5B8BE;
-  --surface-inverse: #181A1D;
-  --text-inverse-muted: #B5B8BE;
-  --border-inverse: #383C42;
-  --hero-sky-tint: #293036;
-  --surface-brand-pressed: #34455B;
-  --border-brand-soft: #465B75;
-  --border-accent-soft: #73604A;
+  --chart-strong: #B4BDB9;
+  --surface-inverse: #121A1E;
+  --text-inverse-muted: #B4BDB9;
+  --border-inverse: #394448;
+  --hero-sky-tint: #2A383C;
+  --surface-brand-pressed: #34484C;
+  --border-brand-soft: #4C6267;
+  --border-accent-soft: #736349;
+  --ring-focus: 0 0 0 3px var(--orange-300);
 }

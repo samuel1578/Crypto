@@ -4,25 +4,23 @@ export default function Partners() {
       <div className="car-partners__inner" data-motion-group="cascade">
         <a
           className="car-partners__stat car-partners__stat--brand"
-          href="https://www.blockchain.com/"
+          href="https://trezor.io/"
           target="_blank"
           rel="noopener noreferrer"
         >
           <b>
             <img
-              className="car-partners__wordmark"
-              src="/static/cms/imagery/app-icons/blockchain-wordmark.e81a44dadd01.png"
-              alt="Blockchain.com"
+              className="car-partners__logo"
+              src="/static/cms/imagery/objects/trezor.avif"
+              alt="Trezor"
             />
           </b>
           <span>official recovery partner</span>
         </a>
-        <span className="car-partners__rule" aria-hidden="true" />
         <span className="car-partners__stat" data-car-tip="5 of every 8 cases">
           <b>62.5%</b>
           <span>of wallets recovered</span>
         </span>
-        <span className="car-partners__rule" aria-hidden="true" />
         <span className="car-partners__stat" data-car-tip="Pay only if funds are recovered">
           <b>No upfront</b>
           <span>fee · pay only on success</span>

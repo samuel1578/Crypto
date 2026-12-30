@@ -124,20 +124,20 @@ export default function SiteFooter() {
         {FOOTER_COLUMNS.map((column) => (
           <div
             key={column.label}
+            className="car-home-footer-column"
             data-motion-group="cascade"
             style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}
           >
-            <span style={{ font: 'var(--type-label)' }}>{column.label}</span>
+            <span className="car-home-footer-column__title" style={{ font: 'var(--type-label)' }}>
+              {column.label}
+            </span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-2)' }}>
               {column.links.map((link) => (
                 <a
                   key={link.label}
+                  className="car-home-footer-link"
                   href={link.href}
-                  style={{
-                    font: 'var(--type-body-sm)',
-                    color: 'var(--text-secondary)',
-                    textDecoration: 'none',
-                  }}
+                  style={{ font: 'var(--type-body-sm)' }}
                 >
                   {link.label}
                 </a>

@@ -48,7 +48,9 @@ export default function Hero() {
     const wrap = wrapRef.current
     if (!wrap) return
 
+    const mobile = window.matchMedia('(max-width: 760px)')
     let raf = 0
+    let tracking = false
 
     const update = () => {
       raf = 0
@@ -89,14 +91,36 @@ export default function Hero() {
       if (!raf) raf = requestAnimationFrame(update)
     }
 
-    window.addEventListener('scroll', onScroll, { passive: true })
-    window.addEventListener('resize', onScroll)
-    update()
+    const stopTracking = () => {
+      if (tracking) {
+        window.removeEventListener('scroll', onScroll)
+        tracking = false
+      }
+      if (raf) {
+        cancelAnimationFrame(raf)
+        raf = 0
+      }
+    }
 
+    const syncTracking = () => {
+      if (mobile.matches) {
+        stopTracking()
+        return
+      }
+      if (!tracking) {
+        window.addEventListener('scroll', onScroll, { passive: true })
+        tracking = true
+      }
+      onScroll()
+    }
+
+    window.addEventListener('resize', syncTracking)
+    mobile.addEventListener('change', syncTracking)
+    syncTracking()
     return () => {
-      window.removeEventListener('scroll', onScroll)
-      window.removeEventListener('resize', onScroll)
-      if (raf) cancelAnimationFrame(raf)
+      window.removeEventListener('resize', syncTracking)
+      mobile.removeEventListener('change', syncTracking)
+      stopTracking()
     }
   }, [])
 
@@ -107,36 +131,7 @@ export default function Hero() {
         <div className="car-hero-story-wash" aria-hidden="true" />
 
         <div className="car-hero-story-inner">
-          <div className="car-hero-story-heading" data-motion-group="cascade">
-            <span className="car-hero-story-kicker">
-              A way back into your wallet <span aria-hidden="true">·</span> Self-custody recovery
-            </span>
-            <span className="car-hero-story-counter" aria-hidden="true">
-              <span ref={numberRef}>01</span> / 03
-            </span>
-          </div>
-
           <div className="car-hero-story-content">
-            <div className="car-hero-story-visual" aria-hidden="true">
-              {SCENES.map((scene, index) => (
-                <img
-                  key={scene.src}
-                  ref={(element) => {
-                    objectRefs.current[index] = element
-                  }}
-                  className="car-hero-story-object"
-                  data-car-tip={scene.tip}
-                  src={scene.src}
-                  alt=""
-                  style={{
-                    width: scene.width,
-                    opacity: index === 0 ? 1 : 0,
-                    transform: `translate(-50%, calc(-50% + ${index * 48}px)) rotate(${scene.rotate}deg)`,
-                  }}
-                />
-              ))}
-            </div>
-
             <div className="car-hero-story-copy">
               <div className="car-hero-story-scenes" aria-live="polite">
                 {SCENES.map((scene, index) => (
@@ -167,15 +162,69 @@ export default function Hero() {
                 Nothing recovered, nothing owed
               </p>
             </div>
+
+            <div className="car-hero-story-visual" aria-hidden="true">
+              {SCENES.map((scene, index) => (
+                <img
+                  key={scene.src}
+                  ref={(element) => {
+                    objectRefs.current[index] = element
+                  }}
+                  className="car-hero-story-object"
+                  data-car-tip={scene.tip}
+                  src={scene.src}
+                  alt=""
+                  loading={index === 0 ? 'eager' : 'lazy'}
+                  style={{
+                    width: scene.width,
+                    opacity: index === 0 ? 1 : 0,
+                    transform: `translate(-50%, calc(-50% + ${index * 48}px)) rotate(${scene.rotate}deg)`,
+                  }}
+                />
+              ))}
+            </div>
           </div>
 
           <div className="car-hero-story-progress" aria-hidden="true" data-motion-group="cascade">
+            <span className="car-hero-story-counter">
+              <span ref={numberRef}>01</span> / 03
+            </span>
             <div className="car-hero-story-progress-track">
               <div ref={progressRef} className="car-hero-story-progress-fill" />
             </div>
             <span>Scroll to follow the clues</span>
           </div>
         </div>
+      </div>
+
+      <div className="car-hero-story-static">
+        {SCENES.map((scene, index) => (
+          <article className="car-hero-story-static-scene" key={scene.src}>
+            <div className="car-hero-story-static-visual" aria-hidden="true">
+              <img src={scene.src} alt="" loading={index === 0 ? 'eager' : 'lazy'} />
+            </div>
+            <div className="car-hero-story-static-copy">
+              {index === 0 ? <h1>{scene.title}</h1> : <h2>{scene.title}</h2>}
+              <p>{scene.body}</p>
+            </div>
+            {index === 0 && (
+              <>
+                <div className="car-home-hero-actions car-hero-story-static-actions">
+                  <a href="/assessment" className="car-btn car-btn--primary car-btn--lg">
+                    <span>Start a recovery&nbsp;&nbsp;→</span>
+                  </a>
+                  <a href="#process" className="car-btn car-btn--secondary car-btn--lg">
+                    <span>See how it works</span>
+                  </a>
+                </div>
+                <p className="car-hero-story-promise car-hero-story-static-promise">
+                  Non-custodial <span aria-hidden="true">·</span> Your keys stay yours <span aria-hidden="true">·</span>{' '}
+                  Nothing recovered, nothing owed
+                </p>
+              </>
+            )}
+          </article>
+        ))}
       </div>
     </section>
   )
